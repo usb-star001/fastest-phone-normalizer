@@ -18,8 +18,8 @@ const ROWS = [
   [254, 1, 9], [351, 0, 9], [353, 1, 7, 8, 9], [380, 1, 9], [420, 0, 9],
   [852, 0, 8], [886, 1, 8, 9], [966, 1, 9], [971, 1, 8, 9], [972, 1, 8, 9],
 ];
-const T2 = new Int16Array(100);
-const T3 = new Int16Array(1000);
+const T2 = new Int32Array(100); // Int32: length masks for 6-11 digit
+const T3 = new Int32Array(1000); // countries set bit 15 of the packed info
 for (let r = 0; r < ROWS.length; r++) {
   const row = ROWS[r];
   let mask = 0;
@@ -163,4 +163,4 @@ function skipLine(b, from, length) {
   return (nl < 0 ? length : nl) - 1;
 }
 
-fs.writeFileSync(outDir + '/' + name.replace(/\.in$/, '.out'), out.subarray(0, o));
+fs.writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', out.subarray(0, o));
